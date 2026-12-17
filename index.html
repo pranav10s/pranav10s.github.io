@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranav Sriramula · Security Portfolio</title>
+<meta name="description" content="Pranav Sriramula: application and AI security. Portfolio of projects, skills and résumé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f4f6fb; --ink:#141a33; --ink-2:#4a5170; --line:#dfe3ee;
+  --navy:#1e2761; --accent:#d9822b; --accent-ink:#8a4a0c; --card:#ffffff; --chip:#eef1fa;
+  --svg-box:#e8ecf8; --svg-strong:#1e2761; --svg-text:#141a33; --svg-text-inv:#ffffff; --svg-line:#8790b3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1324; --bg-soft:#161b31; --ink:#e9ecf6; --ink-2:#a8afcb; --line:#2a3152;
+    --navy:#9fb0ff; --accent:#f0a356; --accent-ink:#f0a356; --card:#161b31; --chip:#222947;
+    --svg-box:#222947; --svg-strong:#3b4aa8; --svg-text:#e9ecf6; --svg-text-inv:#ffffff; --svg-line:#6c769e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1324; --bg-soft:#161b31; --ink:#e9ecf6; --ink-2:#a8afcb; --line:#2a3152;
+  --navy:#9fb0ff; --accent:#f0a356; --accent-ink:#f0a356; --card:#161b31; --chip:#222947;
+  --svg-box:#222947; --svg-strong:#3b4aa8; --svg-text:#e9ecf6; --svg-text-inv:#ffffff; --svg-line:#6c769e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+nav .brand{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--ink-2);text-decoration:none;font-size:14px;white-space:nowrap}
+nav .links a:hover{color:var(--ink)}
+/* hero */
+header.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);max-width:720px;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.primary{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px}
+.fact{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+.fact b{display:block;font-size:15px}
+.fact span{font-size:14px;color:var(--ink-2)}
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--ink-2);margin:0 0 32px;max-width:680px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about p{margin:0 0 16px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{padding:0 0 18px 18px;border-left:2px solid var(--line);position:relative}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.timeline b{display:block}
+.timeline span{font-size:14px;color:var(--ink-2)}
+/* projects */
+.project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:28px}
+.project.featured{border-color:var(--navy);border-width:2px}
+.ptag{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink);margin-bottom:6px}
+.project h3{font-size:22px;margin:0 0 6px;line-height:1.3}
+.role{color:var(--ink-2);font-size:15px;margin:0 0 18px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.project h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin:18px 0 8px}
+.project h4:first-child{margin-top:0}
+.project p{margin:0 0 10px}
+.project ul{margin:0;padding-left:20px}
+.project li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);border-radius:999px;padding:3px 11px;font-size:13px}
+figure{margin:0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block;background:#fff}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft)}
+figcaption{font-size:13px;color:var(--ink-2);margin:8px 0 18px}
+.reflect{background:var(--chip);border-radius:10px;padding:16px 18px;margin-top:20px}
+.reflect b{color:var(--accent-ink)}
+.plinks{margin-top:18px;font-size:15px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skill h3{font-size:16px;margin:0 0 12px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.cert{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cert b{display:block}
+.cert span{font-size:14px;color:var(--ink-2)}
+/* resume */
+.resume{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--bg-soft);border-radius:14px;padding:28px}
+.resume p{margin:0;max-width:560px;color:var(--ink-2)}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact a{display:block;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink);background:var(--card)}
+.contact a span{display:block;font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.contact a b{font-weight:600;word-break:break-word}
+footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px}
+@media (max-width:760px){
+  .about,.pgrid{grid-template-columns:1fr}
+  header.hero{padding:48px 0 40px}
+  section{padding:48px 0}
+  .project{padding:20px}
+  nav .links{gap:14px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Pranav Sriramula</a>
+  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <p class="eyebrow">Application &amp; AI security</p>
+  <h1>I find where systems break, then build the checks that stop it.</h1>
+  <p class="lede">Master's in Informatics (Information Security Management) at Northeastern University. I test web applications and LLM features for real weaknesses, and I build defenses that hold up in production.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See my work</a>
+    <a class="btn" href="Pranav_Sriramula_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Cybersecurity Analyst</b><span>ProjectPath AI, Dec 2025 – Jun 2026</span></div>
+    <div class="fact"><b>M.S. Informatics, GPA 3.92</b><span>Northeastern University, Dec 2026</span></div>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="sub">From learning how attacks work to securing real products.</p>
+  <div class="about">
+    <div>
+      <p>I studied computer science with a specialization in cybersecurity at SRM Institute in Chennai, then came to Boston in 2024 for a master's in Informatics. I wanted to understand not only how to break and fix systems, but how security decisions get made inside organizations that are busy shipping.</p>
+      <p>At ProjectPath AI, an AI software startup, I was the only security person in a company with no security function. I ran a black-box assessment of the live product, added prompt-injection defenses to its LLM chat, hardened authentication, and mapped controls to HIPAA and NIST CSF. In my capstone, I helped build an AI scoring backend where no score counts unless it can be verified against the user's own words.</p>
+      <p>My goal is to grow into AI security and vulnerability research: finding the weaknesses in AI-powered systems before attackers do.</p>
+    </div>
+    <ul class="timeline">
+      <li><b>B.E. Computer Science, Cybersecurity</b><span>SRM Institute, Chennai · 2020 – 2024</span></li>
+      <li><b>Cyber &amp; Cloud Security Intern</b><span>Corizo India · 2024</span></li>
+      <li><b>M.S. Informatics, Information Security Management</b><span>Northeastern University · 2024 – 2026</span></li>
+      <li><b>Cybersecurity Analyst (co-op)</b><span>ProjectPath AI · 2025 – 2026</span></li>
+      <li><b>Capstone: ChatBoy scoring backend</b><span>For the Feminine Intelligence Agency · Fall 2026</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Five pieces of work, from an AI scoring system to cloud and network defense.</p>
+
+  <!-- 1 Capstone -->
+  <article class="project featured">
+    <span class="ptag">Capstone · Fall 2026</span>
+    <h3>ChatBoy: a verifiable AI scoring backend</h3>
+    <p class="role">For the Feminine Intelligence Agency (FIA). Team 2 of 3 · My role: reliability lead and backend developer</p>
+    <div class="pgrid">
+      <div>
+        <h4>The project</h4>
+        <p>FIA is building ChatBoy to measure social discernment: how well someone can tell well-meaning but clumsy behavior from deliberate manipulation. Participants read a short story, predict where the relationship is heading, and highlight what shaped their view. Our team built the backend that scores each answer against the sponsor's expert rubric using an LLM.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Built the scoring service: Team 1's form posts each answer, the clue count is computed in code against a 23-clue key, and an LLM API scores each rubric measure.</li>
+          <li>Designed the safeguards: every level must quote the participant's own words, and code verifies each quote and drops any score it can't confirm. Thin answers stay unscored instead of guessed.</li>
+          <li>Led reliability testing: repeat-run checks, error injection, and a comparison of two LLMs on the same answers, with blank columns for the expert to score.</li>
+          <li>Connected the live form to the backend and a per-participant results page, with 13 automated tests across the loop.</li>
+        </ul>
+        <h4>Skills</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LLM APIs</span><span class="chip">LLM evaluation</span><span class="chip">Output verification</span><span class="chip">REST API</span><span class="chip">Automated testing</span><span class="chip">Cross-team delivery</span></div>
+      </div>
+      <div>
+        <figure><img src="img/chatboy-architecture.jpg" alt="Architecture diagram: participant uses Team 1's form, which saves to a Google Sheet and posts to Team 2's scoring backend; Team 3 supplies the story and clue key, FIA supplies the rubric; the backend receives, counts clues, scores with an LLM, checks quotes, writes feedback and saves results to a results page and team view." loading="lazy"><figcaption>How the three teams fit together, with Team 2's six-step scoring backend at the center.</figcaption></figure>
+        <figure><img src="img/chatboy-results.jpg" alt="Participant results page showing each rubric measure with a level from 1 to 5, what the answer shows, and the next step." loading="lazy"><figcaption>A participant's results page: each measure, the level reached, and what the next level looks like. No total score.</figcaption></figure>
+      </div>
+    </div>
+    <div class="reflect"><b>What I learned.</b> The sponsor rejected our first rubric because we had built on our own assumptions before confirming who owned that decision. We rebuilt around hers within days, and I now settle decision ownership before building. I also learned that two models agreeing proves only consistency. The real test is whether the AI agrees with a human expert as often as two experts agree with each other, measure by measure.</div>
+  </article>
+
+  <!-- 2 ProjectPath -->
+  <article class="project">
+    <span class="ptag">Co-op · Dec 2025 – Jun 2026</span>
+    <h3>Securing an AI SaaS product: assessment and LLM defenses</h3>
+    <p class="role">ProjectPath AI · My role: Cybersecurity Analyst, the company's only security person</p>
+    <div class="pgrid">
+      <div>
+        <h4>The project</h4>
+        <p>ProjectPath had an LLM chat with no input or output filtering and no security function. I assessed the live product and built the fixes before launch.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Ran a 4-phase black-box assessment of 2 live domains (reconnaissance, scanning, manual exploitation, nonfunctional testing), including manual prompt-injection testing, and turned it into a severity-rated remediation roadmap.</li>
+          <li>Added inbound and outbound prompt-injection defenses: pattern detection across 6 attack classes, risk-tiered blocking, and credential redaction from model output.</li>
+          <li>Hardened 9 auth, chat and calendar endpoints with lockout, per-user and per-IP rate limiting and enumeration fixes, verified with Burp Suite Intruder.</li>
+          <li>Audited the Python API against all 10 OWASP Top 10 categories, fixing 4 vulnerability classes across 5 modules, and built security-header middleware covered by 16 pytest tests.</li>
+          <li>Wrote compliance reports mapping controls to HIPAA, FDA 21 CFR Part 11 and NIST CSF.</li>
+        </ul>
+        <h4>Skills</h4>
+        <div class="chips"><span class="chip">Penetration testing</span><span class="chip">Prompt injection</span><span class="chip">Burp Suite</span><span class="chip">OWASP Top 10</span><span class="chip">Flask</span><span class="chip">pytest</span><span class="chip">HIPAA · NIST CSF</span></div>
+      </div>
+      <div>
+        <figure>
+          <svg viewBox="0 0 520 300" role="img" aria-label="Diagram of the LLM chat defense: user message passes an inbound filter, then the LLM, then an outbound filter before reaching the user.">
+            <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--svg-line)"/></marker></defs>
+            <g font-family="Inter,sans-serif" font-size="13">
+              <rect x="20" y="40" width="100" height="56" rx="8" fill="var(--svg-box)"/><text x="70" y="73" text-anchor="middle" fill="var(--svg-text)" font-weight="600">User message</text>
+              <rect x="150" y="30" width="130" height="76" rx="8" fill="var(--svg-strong)"/><text x="215" y="58" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">Inbound filter</text><text x="215" y="76" text-anchor="middle" fill="var(--svg-text-inv)" font-size="11.5">6 attack classes</text><text x="215" y="92" text-anchor="middle" fill="var(--svg-text-inv)" font-size="11.5">risk-tiered blocking</text>
+              <rect x="310" y="40" width="80" height="56" rx="8" fill="var(--svg-box)"/><text x="350" y="73" text-anchor="middle" fill="var(--svg-text)" font-weight="600">LLM</text>
+              <rect x="300" y="170" width="150" height="76" rx="8" fill="var(--svg-strong)"/><text x="375" y="198" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">Outbound filter</text><text x="375" y="216" text-anchor="middle" fill="var(--svg-text-inv)" font-size="11.5">credential redaction</text><text x="375" y="232" text-anchor="middle" fill="var(--svg-text-inv)" font-size="11.5">from model output</text>
+              <rect x="110" y="180" width="120" height="56" rx="8" fill="var(--svg-box)"/><text x="170" y="213" text-anchor="middle" fill="var(--svg-text)" font-weight="600">Safe reply</text>
+              <line x1="120" y1="68" x2="148" y2="68" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a2)"/>
+              <line x1="280" y1="68" x2="308" y2="68" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a2)"/>
+              <line x1="370" y1="96" x2="372" y2="168" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a2)"/>
+              <line x1="300" y1="208" x2="232" y2="208" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a2)"/>
+              <text x="215" y="134" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">blocked attempts logged</text>
+              <line x1="215" y1="106" x2="215" y2="120" stroke="var(--svg-line)" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="260" y="282" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">Enforced in backend API validation, not the browser</text>
+            </g>
+          </svg>
+          <figcaption>The two-sided defense I added to the LLM chat. Code is proprietary, so it's shown as a diagram.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="reflect"><b>What I learned.</b> My first filter ran in the browser and blocked legitimate users, so I rebuilt it as backend API validation. Security that gets in the way of real users gets switched off, so a defense has to be accurate as well as strict. Being the only security person also taught me to prioritize by risk and to make the case to engineers focused on shipping.</div>
+  </article>
+
+  <!-- 3 Air-gapped scanner -->
+  <article class="project">
+    <span class="ptag">Project</span>
+    <h3>Air-gapped AI vulnerability scanner (LLM + RAG)</h3>
+    <p class="role">Personal project · My role: sole developer</p>
+    <div class="pgrid">
+      <div>
+        <h4>The project</h4>
+        <p>An offline static analysis (SAST) tool that runs Llama-3-8B locally to audit source code. Because nothing leaves the machine, sensitive code never goes to a third-party API.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Built semantic code audits that catch context-dependent flaws, such as Broken Access Control and Insecure Deserialization, that pattern-matching scanners miss.</li>
+          <li>Designed a RAG pipeline with ChromaDB that maps each finding to its official OWASP Top 10 mitigation, so developers get fix guidance with every result.</li>
+        </ul>
+        <h4>Skills</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Llama-3</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">Secure code review</span><span class="chip">OWASP Top 10</span></div>
+        <p class="plinks"><a href="https://github.com/pranav10s" target="_blank" rel="noopener">Code on GitHub →</a></p>
+      </div>
+      <div>
+        <figure>
+          <svg viewBox="0 0 520 260" role="img" aria-label="Pipeline: source code goes to a local Llama-3 model for semantic audit; findings are matched in ChromaDB against OWASP mitigations; output is a finding with fix guidance, all inside an offline boundary.">
+            <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--svg-line)"/></marker></defs>
+            <g font-family="Inter,sans-serif" font-size="13">
+              <rect x="10" y="20" width="500" height="200" rx="12" fill="none" stroke="var(--svg-line)" stroke-dasharray="6 4"/>
+              <text x="24" y="42" fill="var(--svg-text)" font-size="11.5" font-weight="600">OFFLINE · no third-party API</text>
+              <rect x="30" y="80" width="100" height="60" rx="8" fill="var(--svg-box)"/><text x="80" y="115" text-anchor="middle" fill="var(--svg-text)" font-weight="600">Source code</text>
+              <rect x="160" y="70" width="130" height="80" rx="8" fill="var(--svg-strong)"/><text x="225" y="104" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">Llama-3-8B</text><text x="225" y="123" text-anchor="middle" fill="var(--svg-text-inv)" font-size="11.5">semantic audit</text>
+              <rect x="320" y="70" width="170" height="80" rx="8" fill="var(--svg-box)"/><text x="405" y="104" text-anchor="middle" fill="var(--svg-text)" font-weight="600">ChromaDB (RAG)</text><text x="405" y="123" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">OWASP mitigations</text>
+              <rect x="190" y="170" width="250" height="38" rx="8" fill="var(--svg-strong)"/><text x="315" y="194" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">Finding + fix guidance</text>
+              <line x1="130" y1="110" x2="158" y2="110" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a3)"/>
+              <line x1="290" y1="110" x2="318" y2="110" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a3)"/>
+              <line x1="405" y1="150" x2="380" y2="168" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a3)"/>
+            </g>
+          </svg>
+          <figcaption>Everything runs inside the offline boundary.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="reflect"><b>What I learned.</b> Using AI for security creates its own risk: sending private code to a hosted model is a data leak. Running the model locally trades some speed for keeping the code where it belongs. Pairing each finding with an authoritative fix makes the tool useful to developers, not just to auditors.</div>
+  </article>
+
+  <!-- 4 IDS -->
+  <article class="project">
+    <span class="ptag">Project</span>
+    <h3>ML-based network intrusion and DDoS detection</h3>
+    <p class="role">Academic project · My role: model development and evaluation</p>
+    <div class="pgrid">
+      <div>
+        <h4>The project</h4>
+        <p>Supervised machine-learning models that detect DDoS attacks and anomalies in network traffic in real time.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Built and compared Random Forest and SVM models, reaching over 90% detection accuracy.</li>
+          <li>Cut false positives by 15% through feature engineering, data balancing and model tuning.</li>
+        </ul>
+        <h4>Skills</h4>
+        <div class="chips"><span class="chip">scikit-learn</span><span class="chip">Pandas</span><span class="chip">Feature engineering</span><span class="chip">Network security</span><span class="chip">Model evaluation</span></div>
+      </div>
+      <div>
+        <figure>
+          <svg viewBox="0 0 520 220" role="img" aria-label="Pipeline: network traffic, feature engineering and balancing, Random Forest and SVM models, then alert or allow. Results: over 90 percent detection, 15 percent fewer false positives.">
+            <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--svg-line)"/></marker></defs>
+            <g font-family="Inter,sans-serif" font-size="13">
+              <rect x="15" y="40" width="100" height="60" rx="8" fill="var(--svg-box)"/><text x="65" y="67" text-anchor="middle" fill="var(--svg-text)" font-weight="600">Network</text><text x="65" y="84" text-anchor="middle" fill="var(--svg-text)" font-weight="600">traffic</text>
+              <rect x="140" y="40" width="115" height="60" rx="8" fill="var(--svg-box)"/><text x="197" y="67" text-anchor="middle" fill="var(--svg-text)" font-weight="600">Features +</text><text x="197" y="84" text-anchor="middle" fill="var(--svg-text)" font-weight="600">balancing</text>
+              <rect x="280" y="40" width="110" height="60" rx="8" fill="var(--svg-strong)"/><text x="335" y="67" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">Random Forest</text><text x="335" y="84" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">· SVM</text>
+              <rect x="415" y="40" width="90" height="60" rx="8" fill="var(--svg-box)"/><text x="460" y="67" text-anchor="middle" fill="var(--svg-text)" font-weight="600">Alert</text><text x="460" y="84" text-anchor="middle" fill="var(--svg-text)" font-weight="600">or allow</text>
+              <line x1="115" y1="70" x2="138" y2="70" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a4)"/>
+              <line x1="255" y1="70" x2="278" y2="70" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a4)"/>
+              <line x1="390" y1="70" x2="413" y2="70" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a4)"/>
+              <text x="140" y="160" text-anchor="middle" fill="var(--svg-text)" font-size="30" font-weight="700">90%+</text><text x="140" y="185" text-anchor="middle" fill="var(--svg-text)" font-size="12">detection accuracy</text>
+              <text x="380" y="160" text-anchor="middle" fill="var(--svg-text)" font-size="30" font-weight="700">−15%</text><text x="380" y="185" text-anchor="middle" fill="var(--svg-text)" font-size="12">false positives</text>
+            </g>
+          </svg>
+          <figcaption>Detection pipeline and headline results.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="reflect"><b>What I learned.</b> High accuracy alone isn't enough for a security tool. Every false positive costs an analyst's time, so the work that mattered most was reducing false alarms, not raising the headline number.</div>
+  </article>
+
+  <!-- 5 AWS -->
+  <article class="project">
+    <span class="ptag">Northeastern coursework · Security Analytics</span>
+    <h3>AWS cloud security labs</h3>
+    <p class="role">Course labs · My role: built and configured each environment</p>
+    <div class="pgrid">
+      <div>
+        <h4>The project</h4>
+        <p>Hands-on labs to monitor and protect workloads on AWS, from logging pipelines to account hardening.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Built centralized logging and VPC Flow Logs analysis pipelines with CloudWatch, S3, Athena and QuickSight to monitor EC2 web, SSH and network traffic, including accepted and rejected connections.</li>
+          <li>Protected an EC2 web application with AWS WAF behind a load balancer.</li>
+          <li>Hardened the account baseline with root MFA, an IAM password policy and credential auditing.</li>
+        </ul>
+        <h4>Skills</h4>
+        <div class="chips"><span class="chip">AWS IAM</span><span class="chip">VPC Flow Logs</span><span class="chip">CloudWatch</span><span class="chip">Athena</span><span class="chip">AWS WAF</span><span class="chip">Security monitoring</span></div>
+      </div>
+      <div>
+        <figure>
+          <svg viewBox="0 0 520 240" role="img" aria-label="AWS pipeline: EC2 behind a load balancer and WAF sends VPC Flow Logs to CloudWatch and S3, queried with Athena and visualized in QuickSight.">
+            <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--svg-line)"/></marker></defs>
+            <g font-family="Inter,sans-serif" font-size="13">
+              <rect x="15" y="30" width="135" height="80" rx="8" fill="var(--svg-strong)"/><text x="82" y="62" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">WAF + load</text><text x="82" y="80" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">balancer → EC2</text>
+              <rect x="185" y="30" width="135" height="80" rx="8" fill="var(--svg-box)"/><text x="252" y="62" text-anchor="middle" fill="var(--svg-text)" font-weight="600">VPC Flow Logs</text><text x="252" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">accepted + rejected</text>
+              <rect x="355" y="30" width="150" height="80" rx="8" fill="var(--svg-box)"/><text x="430" y="62" text-anchor="middle" fill="var(--svg-text)" font-weight="600">CloudWatch</text><text x="430" y="80" text-anchor="middle" fill="var(--svg-text)" font-weight="600">+ S3</text>
+              <rect x="355" y="145" width="150" height="60" rx="8" fill="var(--svg-box)"/><text x="430" y="180" text-anchor="middle" fill="var(--svg-text)" font-weight="600">Athena queries</text>
+              <rect x="185" y="145" width="135" height="60" rx="8" fill="var(--svg-strong)"/><text x="252" y="180" text-anchor="middle" fill="var(--svg-text-inv)" font-weight="600">QuickSight</text>
+              <rect x="15" y="145" width="135" height="60" rx="8" fill="var(--svg-box)"/><text x="82" y="170" text-anchor="middle" fill="var(--svg-text)" font-weight="600">Root MFA ·</text><text x="82" y="187" text-anchor="middle" fill="var(--svg-text)" font-weight="600">IAM policy</text>
+              <line x1="150" y1="70" x2="183" y2="70" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a5)"/>
+              <line x1="320" y1="70" x2="353" y2="70" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a5)"/>
+              <line x1="430" y1="110" x2="430" y2="143" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a5)"/>
+              <line x1="355" y1="175" x2="322" y2="175" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#a5)"/>
+            </g>
+          </svg>
+          <figcaption>From traffic to dashboard, with the account baseline hardened.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="reflect"><b>What I learned.</b> You can't defend what you can't see. Capturing rejected connections as well as accepted ones is what makes attack attempts visible, and the account baseline (MFA, IAM policy) protects everything above it.</div>
+  </article>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills &amp; certifications</h2>
+  <p class="sub">Tools and frameworks I've used on real systems, not just in labs.</p>
+  <div class="skills">
+    <div class="skill"><h3>Security testing</h3><div class="chips"><span class="chip">Burp Suite (Intruder)</span><span class="chip">Nuclei</span><span class="chip">OWASP ZAP</span><span class="chip">Nmap</span><span class="chip">Metasploit</span><span class="chip">SQLMap</span><span class="chip">Wireshark</span></div></div>
+    <div class="skill"><h3>AI security</h3><div class="chips"><span class="chip">Prompt injection testing &amp; defense</span><span class="chip">Input/output filtering</span><span class="chip">LLM evaluation &amp; safety</span><span class="chip">RAG</span><span class="chip">Llama-3</span></div></div>
+    <div class="skill"><h3>AppSec &amp; DevSecOps</h3><div class="chips"><span class="chip">Threat modeling</span><span class="chip">Secure code review</span><span class="chip">Bandit</span><span class="chip">pip-audit</span><span class="chip">Flask</span><span class="chip">pytest</span><span class="chip">Security headers</span><span class="chip">Rate limiting</span><span class="chip">JWT</span><span class="chip">Docker</span><span class="chip">CI/CD security</span></div></div>
+    <div class="skill"><h3>SIEM &amp; cloud</h3><div class="chips"><span class="chip">Splunk</span><span class="chip">ELK Stack</span><span class="chip">AWS IAM</span><span class="chip">CloudWatch</span><span class="chip">CloudTrail</span><span class="chip">GuardDuty</span><span class="chip">Security Hub</span><span class="chip">WAF</span></div></div>
+    <div class="skill"><h3>Frameworks &amp; compliance</h3><div class="chips"><span class="chip">OWASP Top 10</span><span class="chip">OWASP Top 10 for LLMs</span><span class="chip">NIST CSF</span><span class="chip">NIST SP 800-53</span><span class="chip">HIPAA</span><span class="chip">FDA 21 CFR Part 11</span><span class="chip">CCPA</span></div></div>
+    <div class="skill"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">SQL</span><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">Pandas</span></div></div>
+  </div>
+  <div class="certs">
+    <div class="cert"><b>TryHackMe AI Security</b><span>2026 · prompt injection, jailbreaking, data poisoning, OWASP for LLMs</span></div>
+    <div class="cert"><b>AWS Cloud Security Foundations</b><span>Amazon Web Services</span></div>
+    <div class="cert"><b>CompTIA Security+</b><span>In progress</span></div>
+  </div>
+</div></section>
+
+<section id="resume"><div class="wrap">
+  <h2>Résumé</h2>
+  <div class="resume">
+    <p>One page covering my experience at ProjectPath AI and Corizo, my projects, and my full skill set.</p>
+    <div class="btns"><a class="btn primary" href="Pranav_Sriramula_Resume.pdf" target="_blank" rel="noopener">View résumé (PDF)</a></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sub">I'm open to conversations about application security, AI security and security engineering roles.</p>
+  <div class="contact">
+    <a href="mailto:sriramula.p@northeastern.edu"><span>Email</span><b>sriramula.p@northeastern.edu</b></a>
+    <a href="https://www.linkedin.com/in/pranav-sriramula" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/pranav-sriramula</b></a>
+    <a href="https://github.com/pranav10s" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/pranav10s</b></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Pranav Sriramula · Boston, MA</div></footer>
+</body>
+</html>
